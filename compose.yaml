@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?Set BOT_TOKEN in .env}
+      OWNER_USER_ID: ${OWNER_USER_ID:?Set OWNER_USER_ID in .env}
+      STOCKPING_DB: /data/stockping.sqlite3
+    volumes:
+      - stockping-data:/data
+
+volumes:
+  stockping-data:
